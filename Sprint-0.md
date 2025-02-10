@@ -1,4 +1,3 @@
-## Sprint 0
 El presente Sprint pretende establecer las bases del proyecto AudiApp realizado como una extensión de un producto ya existente que busca adicionar funcionalidades adicionales para dejar un producto mejor estructurado a Training Corporation S.A.S.
 
 ### Definición del producto (documento que se adjunta)
