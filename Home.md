@@ -1,7 +1,6 @@
 # AudiApp
-## Proyecto integrador 2
+### Proyecto integrador 2
 
-***
 
 ## Profesor
 Liliana Gonzalez Palacio
