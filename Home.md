@@ -1,5 +1,5 @@
 ##  AudiApp
-### Proyecto integrador 2 ST0258-4389
+**Proyecto integrador 2 ST0258-4389**
 
 ## Profesor(a)
 Liliana Gonzalez Palacio
