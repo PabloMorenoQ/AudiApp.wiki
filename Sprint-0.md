@@ -180,10 +180,17 @@ docs: Update project documentation
 - **Linting**: Use `flake8` or `pylint` to keep the code clean
 - **Pre-commit**: Set up pre-commit hooks to run `black`, `flake8`, and tests before each commit.
 
-
-Favor pedir acceso a Scrum Máster para recibir el acceso al mismo.
-
 ## Interfaces de la aplicación a construir.
+![WhatsApp Image 2025-02-16 at 9 53 05 PM](https://github.com/user-attachments/assets/e0268439-39fe-41cf-bdb0-7c781a796b1a)
+![WhatsApp Image 2025-02-16 at 9 53 36 PM](https://github.com/user-attachments/assets/4746bf3a-9478-4778-91a7-dee2e86e7fa0)
+![WhatsApp Image 2025-02-16 at 9 53 49 PM](https://github.com/user-attachments/assets/14a5814c-9370-4642-a196-4a05c0bf9e10)
+![WhatsApp Image 2025-02-16 at 9 54 03 PM](https://github.com/user-attachments/assets/87f2c711-6757-4212-83f5-9d9008de2a77)
+![WhatsApp Image 2025-02-16 at 9 54 17 PM](https://github.com/user-attachments/assets/a0b80abe-f668-4653-b7ae-213e80769ad9)
+![WhatsApp Image 2025-02-16 at 9 51 39 PM](https://github.com/user-attachments/assets/a307cec1-5b02-4387-b392-c263bf81aecf)
+![WhatsApp Image 2025-02-16 at 9 52 03 PM](https://github.com/user-attachments/assets/63297584-7a3b-450a-aa63-0ab9374515b0)
+
+
+
 ## Acuerdo de voluntades entre el grupo de estudiantes y su cliente
 Actualmente la organización se encuentra realizando avances en la creación de contratos de prestación de servicios y acuerdos de confidencialidad para ser firmados por los integrantes del equipo.
 
