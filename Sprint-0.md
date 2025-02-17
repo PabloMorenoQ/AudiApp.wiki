@@ -8,4 +8,5 @@ El presente Sprint pretende establecer las bases del proyecto AudiApp realizado 
 ## Repositorios creados (link)
 ## Interfaces de la aplicación a construir.
 ## Acuerdo de voluntades entre el grupo de estudiantes y su cliente
-## Sustentación.
+Actualmente la organización se encuentra realizando avances en la creación de contratos de prestación de servicios y acuerdos de confidencialidad para ser firmados por los integrantes del equipo.
+En el transcurso del Sprint 1 ya debe estar clara la situación de los acuerdos pactados entre las partes.
