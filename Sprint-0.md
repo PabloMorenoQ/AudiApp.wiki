@@ -12,11 +12,11 @@ El presente Sprint pretende establecer las bases del proyecto AudiApp realizado 
 
 ## Repositorios creados (link)
 El repositorio donde estará alojado el código fuente del proyecto estará en un repositorio privado.
-# Reglas de programación
+## Reglas de programación
 
 This section outlines the coding standards, project structure, and best practices for the current project. Follow these rules to ensure clean, maintainable, and scalable code.
 
-## 1. Project Structure
+### 1. Project Structure
 
 Organize your Django project in a modular and clear structure. Example:
 
@@ -47,7 +47,7 @@ mi_proyecto/
 - **`requirements/`**: Split dependencies by environment.
 
 
-## 2. Naming Conventions
+### 2. Naming Conventions
 
 - **Classes**: Use `PascalCase`.
   
@@ -68,7 +68,7 @@ mi_proyecto/
     MAX_USERS = 100
      ```
 
-## 3. Documentation and comments
+### 3. Documentation and comments
 - **Docstrings**: Use docstrings to document modules, classes, and functions.
  
      ```python
@@ -87,7 +87,7 @@ mi_proyecto/
   if user.has_perm('blog.edit_post'):
     ...
      ```
-## 4. Code Formatting
+### 4. Code Formatting
 -  **Indentation**: Use 4 spaces (no tabs).
 - **Line Length**: Limit lines to 79 characters (PEP 8).
 - **Imports**: Organize imports into sections and use absolute imports.
@@ -105,8 +105,8 @@ mi_proyecto/
   from apps.usuarios.models import UserProfile
    ```
 
-## 5. Django Best Practices
-### Models
+### 5. Django Best Practices
+   ### Models
 - Use `snake_case` for field names
 - Define `__str__` for readable representation
 
@@ -136,7 +136,7 @@ mi_proyecto/
 - Use descriptive names for template files
 - Avoid complex logic in templates; use custom template tags or filters if needed
 
-## 6. Testing
+### 6. Testing
 - Write unit and integration test for every functionality
 - Use `pytest` or Python's `unittest` module
 - Name test files with the `test_` prefix
@@ -151,17 +151,17 @@ mi_proyecto/
         post = Post.objects.create(title="Test Post", content="Test Content")
         self.assertEqual(post.title, "Test Post")
    ```
-## 7. Security
+### 7. Security
 - Never store passwords in plain text; use `make_password` and `check_password`.
 - Protect sensitive views with `@login_required` or `@permission_required`
 - Use `django-environ` to manage sensitive environment variables
 
-## 8. Maintainability
+### 8. Maintainability
 - DRY Principle (Don't Repeat Yourself): Reuse code with mixins, helper functions, or custom template tags.
 - KISS Principle (Keep It Simple, Stupid): Avoid over-engineering.
 - YAGNI Principle (You Aren't Gonna Need It): Don't implement unnecessary features.
 
-## 9. Commit Style
+### 9. Commit Style
 - Use clear and descriptive commit messages.
 - Follow the Conventional Commits standard:
 ```bash
@@ -169,7 +169,7 @@ feat: Add user registration functionality
 fix: Fix tax calculation bug
 docs: Update project documentation
   ```
-## 10. Additional Tools
+### 10. Additional Tools
 - **Formatting**: Use `black` for automatic code formatting
 - **Linting**: Use `flake8` or `pylint` to keep the code clean
 - **Pre-commit**: Set up pre-commit hooks to run `black`, `flake8`, and tests before each commit.
