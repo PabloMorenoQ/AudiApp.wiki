@@ -12,6 +12,12 @@ El presente Sprint pretende establecer las bases del proyecto AudiApp realizado 
 
 ## Repositorios creados (link)
 El repositorio donde estará alojado el código fuente del proyecto estará en un repositorio privado.
+
+https://github.com/PabloMorenoEAFIT/AudiAppSource
+
+Por favor pedir acceso al Scrum Master
+![image](https://github.com/user-attachments/assets/39e87905-5644-4791-b624-3ceb9d126212)
+
 ## Reglas de programación
 
 This section outlines the coding standards, project structure, and best practices for the current project. Follow these rules to ensure clean, maintainable, and scalable code.
