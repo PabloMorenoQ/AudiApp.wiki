@@ -13,10 +13,8 @@ El presente Sprint pretende establecer las bases del proyecto AudiApp realizado 
 ## Repositorios creados (link)
 El repositorio donde estará alojado el código fuente del proyecto estará en un repositorio privado.
 # Reglas de programación
-# Programming Rules for Django Projects
 
-This document outlines the coding standards, project structure, and best practices for Django projects. Follow these rules to ensure clean, maintainable, and scalable code.
-
+This section outlines the coding standards, project structure, and best practices for the current project. Follow these rules to ensure clean, maintainable, and scalable code.
 
 ## 1. Project Structure
 
