@@ -5,7 +5,7 @@ El presente Sprint pretende establecer las bases del proyecto AudiApp realizado 
 [S0-Documento base arquitectura.pdf](https://github.com/user-attachments/files/18816863/S0-Documento.base.arquitectura.pdf)
 
 ## Evidencias de las ceremonias hechas durante el sprint (Wiki)
-![WhatsApp Image 2025-02-10 at 6 11 
+![WhatsApp Image 2025-02-10 at 6 11 18 PM](https://github.com/user-attachments/assets/ffbe0cd5-a563-48ec-9872-5b1b95a7018d)
 ![WhatsApp Image 2025-02-10 at 6 12 46 PM](https://github.com/user-attachments/assets/04f7b04a-0d62-4d38-a25e-0c2b67bc1e2a)
 ![WhatsApp Image 2025-02-12 at 1 30 52 PM](https://github.com/user-attachments/assets/6b4e5ce5-7763-4339-8052-5a73508c34ef)
 ![WhatsApp Image 2025-02-12 at 1 31 25 PM](https://github.com/user-attachments/assets/959e8e02-7c80-45ed-b447-c12b7844bf4b)
