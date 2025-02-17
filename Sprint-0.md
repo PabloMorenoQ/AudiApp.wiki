@@ -2,6 +2,8 @@ El presente Sprint pretende establecer las bases del proyecto AudiApp realizado 
 
 ## Definición del producto (documento que se adjunta)
 ## Documento base de arquitectura (documento que se adjunta)
+[S0-Documento base arquitectura.pdf](https://github.com/user-attachments/files/18816863/S0-Documento.base.arquitectura.pdf)
+
 ## Evidencias de las ceremonias hechas durante el sprint (Wiki)
 ## Repositorios creados (link)
 ## Interfaces de la aplicación a construir.
