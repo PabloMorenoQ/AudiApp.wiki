@@ -105,10 +105,35 @@ Ser la primera aplicación web disponible para todas las organizaciones que ayud
 
 ## Implementación
 ### Cronograma
+![image](https://github.com/user-attachments/assets/4ddbdfd9-2b60-4466-a9c5-1b53eb3e65d3)
+
 ### Hitos clave
+* Finalización del análisis de requisitos y planificación.
+* Desarrollo del prototipo funcional.
+* Desarrollo del producto final basado en recomendaciones.
+* Lanzamiento beta con el cliente.
+* Pruebas internas y optimización.
+* Despliegue oficiar y estrategia de mejora continua.
+
 ### Recursos necesarios
+**Recursos Humanos:**
+Los recursos humanos son aquellas personas claves cuyos conocimientos y habilidades aportan en gran medida al cumplimiento oportuno de las actividades propuestas, como planeación, desarrollo, validación y venta del producto. 
+* Desarrollador Full Stack 
+* Profesionales certificados en auditoría y consultoría para ISO 55001
+* Equipo de marketing y ventas
+**Recursos Tecnológicos:**
+Los recursos tecnológicos hacen referencia a aquellos elementos de software o hardware que son necesarios para el desarrollo, mantenimiento y escalabilidad a corto y largo plazo del producto, donde se mencionan para el alcance actual los siguientes elementos:
+* Infraestructura en nube para servidores y almacenamiento
+* Bases de datos como PostgreSQL o MongoDB
+* Framework de desarrollo
+* Librerías de analítica
+**Recursos Financieros**
+Los recursos financieros son aquellos que permiten hacer compra o pago por los productos o servicios adicionales que la empresa debe conseguir para la realización del proyecto en todo su ciclo de vida.
+* Costos de desarrollo y hosting
+* Soporte y mantenimiento
 
 ## Riesgos y contingencias
+![image](https://github.com/user-attachments/assets/4fdb9b2b-a9b5-4233-aea5-9e4a3d86b3a5)
 
 # 2. Prueba de usabilidad (prototipo funcional)
 # 3. Casos de prueba funcionales
