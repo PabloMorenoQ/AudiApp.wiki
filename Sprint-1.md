@@ -60,14 +60,48 @@ Por modo de implementación:
 Por tamaño de la organización:
 * Empresas medianas y pequeñas: empresas que buscan soluciones más rentables y de fácil implementación que les permita mejorar la eficiencia operativa sin someterse a altos costos
 
-
 ### Clientes objetivo
+El cliente ideal se caracteriza por tener problemas relacionados a altos tiempos y costos en la realización de auditorías, empresas que busquen minimizar errores humanos e incrementar la eficiencia gracias a la automatización de tareas. Por ello se caracterizan empresas de la siguiente forma:
+* Firmas de auditoría y consultoría: Empresas que deseen optimizar y automatizar procesos internos para aumentar la eficiencia y reducir errores humanos en la digitación de información.
+* Empresas medianas y grandes: Organizaciones que demandan mayor transparencia y rapidez en sus procesos de auditoría interna, y que buscan herramientas para mejorar el análisis y toma de decisiones.
+* Sectores regulados: Industrias que deben cumplir normativas estrictas y, por ello, requieren procesos de auditoría detallados, automatizados y sin pérdida de información.
+
 ### Análisis de competencia
+Principales competidores:
+* Empresas consolidadas que ofrecen software de gestión y auditoría con módulos automatizados.
+* Herramientas ERP y plataformas especializadas que integran funciones de auditoría y consultoría.
+
+Dentro de estos competidores los más destacados son IBM que ofrece alternativas de RPA y BPM en plataformas diseñadas para grandes empresas que requieren un alto nivel de integración. A lo que se suma SAP y Oracle con sistemas ERP y módulos digitales para empresas con necesidades de gestión de datos.
+
+Fortalezas de la competencia:
+* Experiencia y reputación en el mercado.
+* Funcionalidades robustas y adaptabilidad a distintos sectores
+
+Debilidades de la competencia:
+* Altos costos de implementación.
+* Poca adaptabilidad a procesos específicos de cada empresa.
 
 ## Producto o servicio
 ### Descripción del producto/servicio
+AudiApp es una aplicación web de automatización de procesos de redacción para planes de auditoría, programas de auditoría, listas de verificación e informes de auditoría para la norma ISO 55001. AudiApp consta de 4 ventanas principales, cada una se encarga de un proceso determinado en el flujo de las auditorías generando y almacenando la información necesaria. De igual forma, la aplicación tiene la capacidad de diferenciar tipos de usuarios por cada organización registrada, donde se diferencian los administradores de organización, auditores líderes y auditores, que podrán hacer diferentes tareas según su rol. 
+AudiApp tiene la capacidad de consolidar información en formatos de Excel que son los usados ampliamente por la industria para insertar información previamente almacenada en la nube y vinculada a un usuario que realiza una auditoría particular. Con esto se busca que los administradores puedan visualizar el desempeño y resultados de los procesos auditados para poder hacer una toma de decisiones más consciente.
+
 ### Propuesta de valor
+Ser la primera aplicación web disponible para todas las organizaciones que ayude a automatizar procesos de redacción para planes de auditoría, programas de auditoría, listas de verificación e informes de auditoría que almacene la información a tiempo real y permita su acceso de manera permanente.
+
 ### Ciclo de vida del producto
+1. Introducción
+* Lanzamiento del producto al mercado.
+* Creación de un equipo de soporte que ayude a los primeros usuarios.
+2. Crecimiento 
+* Optimización de UI/UX basado en comentarios.
+* Expansión del servicio y personalización basado en retroalimentación.
+3. Madurez
+* Consolidación en el mercado .
+* Estrategias para la integración con nuevas tecnologías como IA.
+* Estrategia de retención de clientes
+4. Renovación
+* Actualizaciones constantes para la mejora de experiencias e integración de nuevas funcionalidades y reiniciar el ciclo.
 
 ## Implementación
 ### Cronograma
