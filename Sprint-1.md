@@ -121,12 +121,14 @@ Los recursos humanos son aquellas personas claves cuyos conocimientos y habilida
 * Desarrollador Full Stack 
 * Profesionales certificados en auditoría y consultoría para ISO 55001
 * Equipo de marketing y ventas
+
 **Recursos Tecnológicos:**
 Los recursos tecnológicos hacen referencia a aquellos elementos de software o hardware que son necesarios para el desarrollo, mantenimiento y escalabilidad a corto y largo plazo del producto, donde se mencionan para el alcance actual los siguientes elementos:
 * Infraestructura en nube para servidores y almacenamiento
 * Bases de datos como PostgreSQL o MongoDB
 * Framework de desarrollo
 * Librerías de analítica
+
 **Recursos Financieros**
 Los recursos financieros son aquellos que permiten hacer compra o pago por los productos o servicios adicionales que la empresa debe conseguir para la realización del proyecto en todo su ciclo de vida.
 * Costos de desarrollo y hosting
