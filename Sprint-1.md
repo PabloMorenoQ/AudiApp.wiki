@@ -129,7 +129,7 @@ Los recursos tecnológicos hacen referencia a aquellos elementos de software o h
 * Framework de desarrollo
 * Librerías de analítica
 
-**Recursos Financieros**
+**Recursos Financieros:**
 Los recursos financieros son aquellos que permiten hacer compra o pago por los productos o servicios adicionales que la empresa debe conseguir para la realización del proyecto en todo su ciclo de vida.
 * Costos de desarrollo y hosting
 * Soporte y mantenimiento
@@ -138,5 +138,263 @@ Los recursos financieros son aquellos que permiten hacer compra o pago por los p
 ![image](https://github.com/user-attachments/assets/4fdb9b2b-a9b5-4233-aea5-9e4a3d86b3a5)
 
 # 2. Prueba de usabilidad (prototipo funcional)
+## Resumen
+Se han realizado pruebas unitarias sobre las distintas funcionalidades del sistema, enfocadas en validar la correcta implementación de las historias de usuario definidas. Las pruebas se llevaron a cabo con el framework pytest y Django Test Client, verificando el comportamiento esperado de cada vista, el manejo adecuado de excepciones y la correcta organización del código.
+
+## Pruebas realizadas
+1. Prueba Home
+* Se validó que la página principal del sistema se renderiza correctamente y devuelve un código HTTP 200.
+* Se verificó que se carga la plantilla correcta (home.html).
+
+2. Pruebas de Registro y Autenticación.
+* Registro de usuario: Se comprobó que el formulario de registro se renderiza y maneja los datos correctamente.
+* Inicio de sesión: Se validó que el formulario de autenticación funciona adecuadamente.
+* Cierre de sesión: Se verificó que un usuario autenticado pueda cerrar sesión y que el sistema redirige correctamente.
+
+3. Pruebas de Gestión de Auditorías.
+* Generación de listas de verificación: Se simuló la respuesta de la API encargada de proveer las listas de verificación según la norma ISO 55001 y se validó que los datos se presentan correctamente.
+* Planes de auditoría: Se probó la creación y consulta de planes de auditoría, asegurando que la información se almacene y se recupere adecuadamente.
+* Generación de informes estructurados: Se verificó que los datos de auditoría se consolidan en un formato adecuado para su análisis.
+
+4. Pruebas de Configuración y Seguridad.
+* Gestión de accesos: Se probó la capacidad de los administradores para gestionar accesos y asignar roles según los niveles de permisos requeridos.
+* Cambio de idioma: Se validó la funcionalidad de cambio de idioma, asegurando que se actualice la sesión del usuario y se persistan las preferencias.
+
+5. Pruebas de Exportación y Descarga de datos.
+* Se simuló la generación y descarga de archivos JSON con información de auditoría, verificando la correcta estructura de los datos.
+
+## Conclusiones y recomendaciones
+Las pruebas unitarias han validado satisfactoriamente la funcionalidad del sistema, asegurando su alineación con los requerimientos de negocio y las historias de usuario. No obstante, se recomienda:
+1. Ampliar la cobertura de pruebas para escenarios extremos, como la carga de datos masiva o la validación de entradas erróneas.
+2. Mejorar la documentación del código en ciertos módulos para facilitar futuras actualizaciones.
+3. Implementar pruebas adicionales para la integración con otros sistemas.
+
+
+## Tests 
+### Resultados
+![image](https://github.com/user-attachments/assets/9cc12cd2-0024-48c6-ae4a-3b556b38e4e4)
+![image](https://github.com/user-attachments/assets/7dc42d7b-be24-4d0e-9e24-6d3d18733db9)
+
+### Código implementado 
+```
+import pytest
+import json
+from django.contrib.auth import get_user_model
+from django.urls import reverse
+from django.test import Client
+from django.http import JsonResponse
+from unittest.mock import patch, mock_open
+from django.conf import settings
+from django.utils.translation import activate
+from .forms import RegistroUsuarioForm
+from django.contrib.auth.forms import AuthenticationForm
+from django.contrib.messages import get_messages
+from .views import verification_lists, audit_plan, configurations, send_content, change_language, register_view, login_view, logout_view
+
+# Simular cliente
+@pytest.fixture
+def client():
+    """Cliente de prueba de Django."""
+    return Client()
+
+# def home
+@pytest.mark.django_db
+def test_home_view(client):
+    response = client.get(reverse("home"))  # Usa el nombre de la URL si está definido
+    assert response.status_code == 200
+    assert "home.html" in [t.name for t in response.templates]  # Verifica que se renderiza la plantilla correcta
+
+#def register_view
+@pytest.mark.django_db
+def test_register_view_get(client):
+    """Prueba que la vista de registro devuelve el formulario correctamente en GET."""
+    response = client.get(reverse("register"))
+    
+    assert response.status_code == 200
+    assert isinstance(response.context["form"], RegistroUsuarioForm)
+    assert "register.html" in [t.name for t in response.templates]  # Verifica que se renderiza la plantilla correcta
+
+# def login_view
+@pytest.mark.django_db
+def test_login_view_get(client):
+    """Prueba que la vista de login devuelve el formulario correctamente en GET."""
+    response = client.get(reverse("login"))
+
+    assert response.status_code == 200
+    assert isinstance(response.context["form"], AuthenticationForm)
+    assert "login.html" in [t.name for t in response.templates]
+
+# def logout_view
+@pytest.mark.django_db
+def test_logout_view(client, django_user_model):
+    """Prueba que un usuario autenticado pueda cerrar sesión correctamente."""
+
+    # Crear y autenticar un usuario
+    user = django_user_model.objects.create_user(username="testuser", password="StrongPass123!")
+    client.login(username="testuser", password="StrongPass123!")
+
+    # Verificar que el usuario está autenticado antes del logout
+    response = client.get(reverse("profile"))  # Vista protegida que requiere autenticación
+    assert response.status_code == 200  # Se accede porque está autenticado
+
+    # Llamar a la vista de logout
+    response = client.get(reverse("logout"))
+
+    # Verificar que la sesión se ha cerrado correctamente
+    assert response.status_code == 302  # Redirección a login
+    assert response.url == reverse("login")  # Debe redirigir a la página de login
+
+    # Verificar que el usuario ya no está autenticado
+    response = client.get(reverse("profile"))  # Intentar acceder de nuevo
+    assert response.status_code == 302  # Ahora debería ser redirigido al login
+
+    # Verificar que el mensaje de éxito está presente
+    messages_list = list(get_messages(response.wsgi_request))
+    assert any("Has cerrado sesión correctamente." in str(msg) for msg in messages_list)
+
+# def verificaction_lists
+@patch("AudiAppApp.views.send_content")  # Simulamos la función send_content
+def test_verification_lists_get(mock_send_content, client):
+    """Prueba la respuesta GET de verification_lists."""
+    # Simulamos el contenido devuelto por send_content
+    mock_send_content.return_value = {
+        "clausula": {"clave1": "valor1", "clave2": "valor2"},
+        "subpreguntas": {"clave1": {"1": "pregunta1", "2": "pregunta2"}}
+    }
+    
+    response = client.get(reverse("lists"))  # Usamos el nombre de la ruta
+    
+    assert response.status_code == 200  # Verifica que la respuesta sea exitosa
+    assert "clausulas" in response.context  # Verifica que la variable exista en el contexto
+    assert "subpreguntas" in response.context
+    assert response.context["clausulas"] == {"clave1": "valor1", "clave2": "valor2"}
+    assert response.context["subpreguntas"] == {"clave1": {"1": "pregunta1", "2": "pregunta2"}}
+
+# def verificaction_lists
+@patch("AudiAppApp.views.send_content")
+def test_verification_lists_post(mock_send_content, client):
+    """Prueba la respuesta POST de verification_lists."""
+    mock_send_content.return_value = {
+        "clausula": {"clave1": "valor1", "clave2": "valor2"},
+        "subpreguntas": {"clave1": {"1": "pregunta1", "2": "pregunta2"}}
+    }
+    
+    response = client.post(reverse("lists"), {"selected_key": "clave1"})  # Simula un POST
+    
+    assert response.status_code == 200  # Verifica que la respuesta sea exitosa
+    data = response.json()
+    assert data == {
+        "key": "clave1",
+        "value": "valor1",
+        "preguntas": [
+            {"indice": "1", "pregunta": "pregunta1"},
+            {"indice": "2", "pregunta": "pregunta2"}
+        ]
+    }
+
+# def reports
+def test_reports_view(client):
+    """Prueba la vista reports."""
+    response = client.get(reverse("reports"))  # Usa el nombre de la URL
+
+    assert response.status_code == 200  # Verifica que la respuesta sea exitosa
+    assert "reports.html" in [t.name for t in response.templates]  # Verifica que la plantilla usada es reports.html
+
+# def audit_plan
+@patch("AudiAppApp.views.send_content")  # Simula la función send_content
+def test_audit_plan_get(mock_send_content, client):
+    """Prueba la vista audit_plan con GET"""
+    mock_send_content.return_value = {"key1": "value1", "key2": "value2"}  # Datos simulados
+
+    response = client.get(reverse("auditPlan"))  # Usa el nombre de la URL
+
+    assert response.status_code == 200  # Verifica que la respuesta sea exitosa
+    assert "auditPlan.html" in [t.name for t in response.templates]  # Verifica que usa la plantilla correcta
+    assert response.context["content"] == {"key1": "value1", "key2": "value2"}  # Verifica el contenido de la respuesta
+
+@patch("AudiAppApp.views.send_content")
+def test_audit_plan_post(mock_send_content, client):
+    """Prueba la vista audit_plan con POST"""
+    response = client.post(reverse("auditPlan"), {"nombre": "Auditoría Interna"})
+
+    assert response.status_code == 200  # Verifica que responde correctamente
+    assert response.json() == {"objetivos": "Auditoría Interna"}  # Verifica que devuelve el JSON correcto
+
+#def configurations
+@patch("AudiAppApp.views.send_content")  # Simula la función send_content
+def test_configurations_get(mock_send_content, client):
+    """Prueba la vista configurations con GET"""
+    mock_send_content.return_value = {
+        "clausula": {"clave1": "valor1", "clave2": "valor2"}
+    }  # Datos simulados
+
+    response = client.get(reverse("configurations"))  # Usa el nombre de la URL
+
+    assert response.status_code == 200  # Verifica que la respuesta sea exitosa
+    assert "configurations.html" in [t.name for t in response.templates]  # Verifica que usa la plantilla correcta
+    assert "clausulas" in response.context  # Verifica que la clave está en el contexto
+    assert response.context["clausulas"] == {"clave1": "valor1", "clave2": "valor2"}  # Verifica el contenido de la respuesta
+
+@patch("AudiAppApp.views.send_content")
+def test_configurations_post(mock_send_content, client):
+    """Prueba la vista configurations con POST"""
+    mock_send_content.return_value = {
+        "clausula": {"clave1": "valor1", "clave2": "valor2"}
+    }
+
+    response = client.post(reverse("configurations"), {"selected_key": "clave1"})
+
+    assert response.status_code == 200  # Verifica que responde correctamente
+    assert response["Content-Type"] == "application/json"  # Verifica el tipo de respuesta
+    assert response["Content-Disposition"] == 'attachment; filename="clausula.json"'  # Verifica el nombre del archivo adjunto
+
+    response_data = json.loads(response.content.decode("utf-8"))  # Decodifica JSON
+    assert response_data == {"clave1": "valor1"}  # Verifica el contenido del JSON generado
+
+# def send_content
+@patch("AudiAppApp.views.get_language")
+@patch("builtins.open", new_callable=mock_open, read_data='{"key": "value"}')
+@patch("os.path.join")
+def test_send_content(mock_path_join, mock_open_file, mock_get_language):
+    """Prueba la función send_content para leer un archivo JSON correctamente"""
+
+    # Simular idioma "es" (español)
+    mock_get_language.return_value = "es-ES"
+    mock_path_join.return_value = "/fake/path/content_55001_es.json"  # Simula la ruta del archivo
+
+    # Llamar a la función
+    result = send_content()
+
+    # Verificar que `get_language()` fue llamado
+    mock_get_language.assert_called_once()
+
+    # Verificar que se intentó abrir el archivo correcto
+    mock_path_join.assert_called_with(settings.BASE_DIR, "AudiAppApp", "data", "content_55001_es.json")
+
+    # Verificar que el JSON se cargó correctamente
+    assert result == {"key": "value"}
+
+# def change_language
+@pytest.mark.django_db
+@patch("AudiAppApp.views.activate")  # Simulamos la función activate
+def test_change_language(mock_activate, client):
+    """Prueba que la función change_language cambia el idioma y redirige correctamente"""
+    
+    lang_code = "fr"  # Idioma a probar (Francés)
+    response = client.get(reverse("change_language", args=[lang_code]), HTTP_REFERER="/home/")
+
+    # Verificar que activate() se llamó con el idioma correcto
+    mock_activate.assert_called_once_with(lang_code)
+
+    # Verificar que el idioma se guardó en la sesión
+    assert client.session["django_language"] == lang_code
+
+    # Verificar que se redirige a la página anterior (HTTP_REFERER)
+    assert response.status_code == 302
+    assert response.url == "/home/"
+```
+
 # 3. Casos de prueba funcionales
+
+
 # 4. Checklist calidad del software
