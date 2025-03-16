@@ -138,6 +138,10 @@ Los recursos financieros son aquellos que permiten hacer compra o pago por los p
 ![image](https://github.com/user-attachments/assets/4fdb9b2b-a9b5-4233-aea5-9e4a3d86b3a5)
 
 # 2. Prueba de usabilidad (prototipo funcional)
+El prototipo funcional como fue mostrado por el equipo solucionador en la sustentación con el cliente, se compartirá mediante fotos sobre las actividades realizadas.
+
+
+# 3. Casos de prueba funcionales
 ## Resumen
 Se han realizado pruebas unitarias sobre las distintas funcionalidades del sistema, enfocadas en validar la correcta implementación de las historias de usuario definidas. Las pruebas se llevaron a cabo con el framework pytest y Django Test Client, verificando el comportamiento esperado de cada vista, el manejo adecuado de excepciones y la correcta organización del código.
 
@@ -393,8 +397,5 @@ def test_change_language(mock_activate, client):
     assert response.status_code == 302
     assert response.url == "/home/"
 ```
-
-# 3. Casos de prueba funcionales
-
 
 # 4. Checklist calidad del software
