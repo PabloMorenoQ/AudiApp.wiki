@@ -24,6 +24,7 @@ La competencia más destacados son IBM que ofrece alternativas de RPA (Automatiz
 ### Objetivos a corto/largo plazo
 Corto plazo:
 * Lograr migrar la aplicación base de AudiApp a un framework web que permita el acceso a usuarios de diferentes organizaciones a la par que la aplicación pueda ser integrada a procesos reales de auditoría.
+
 Largo plazo:
 * Mejorar la disponibilidad del servicio e incluir nuevas normas internacionales dentro de la misma aplicación para incursionar en nuevos mercados.
 
