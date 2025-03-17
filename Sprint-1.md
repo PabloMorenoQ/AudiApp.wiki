@@ -138,8 +138,11 @@ Los recursos financieros son aquellos que permiten hacer compra o pago por los p
 ![image](https://github.com/user-attachments/assets/4fdb9b2b-a9b5-4233-aea5-9e4a3d86b3a5)
 
 # 2. Prueba de usabilidad (prototipo funcional)
-El prototipo funcional como fue mostrado por el equipo solucionador en la sustentación con el cliente, se compartirá mediante fotos sobre las actividades realizadas.
-
+Se presentará el prototipo funcional como fue mostrado por el equipo solucionador en la sustentación con el cliente mediante fotos.
+![image](https://github.com/user-attachments/assets/0812f529-9a0a-46b6-b551-db41c17349ff)
+![image](https://github.com/user-attachments/assets/9852bc94-2680-4461-835a-46b0132695bd)
+![image](https://github.com/user-attachments/assets/ec7a6313-0bb5-4eb6-8a48-da7f026329e5)
+https://github.com/user-attachments/assets/91fce2cb-284e-4b0d-975f-faf11dc9167b
 
 # 3. Casos de prueba funcionales
 ## Resumen
