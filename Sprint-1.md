@@ -15,7 +15,7 @@ AudiApp ofrece:
 * Digitación de información automatizada para todas las fases de evaluación de la norma ISO 55001.
 * Almacenamiento del histórico de información creada.
 
-### Mercado Objetivo
+### Mercado objetivo
 El mercado objetivo se compone de aquellas organizaciones que trabajen en la realización de procesos de auditoría y consultoría de la norma ISO 55001 que buscan optimizar y estructurar el trabajo de su personal. 
 
 ### Competencia
@@ -32,7 +32,7 @@ Largo plazo:
 ### Historia y antecedentes
 Los procesos de auditoría y consultoría se han transformado conforme la llegada de nuevas tecnologías a la industria. Con la cuarta revolución industrial y la utilización de software se han integrado soluciones de software para el diligenciamiento de información de los procesos de consultoría y auditoría. No obstante, este progreso se ha visto diezmado por las dinámicas de un mercado tan particular que no ha migrado las metodologías de evaluación con demás herramientas diferentes a Microsoft Excel. Es por ello que algunas compañías han diseñado sus propias soluciones para transformar un poco los procesos, pero ninguna ha desarrollado un SaaS disponible para el resto del mercado que realice estas tareas de automatización.
 
-### Misión y Visión
+### Misión y visión
 Como empresa que fortalece el crecimiento de las organizaciones mediante la transferencia de conocimientos en servicios de evaluación, formación, consultoría y asesoría, TRAINING CORPORATION S.A.S., proyecta para el 2030 alcanzar la Mega en ventas y consolidar su presencia nacional e internacional a partir de la mejora de la calidad de vida de los grupos de interés
 
 ### Valores
@@ -116,20 +116,20 @@ Ser la primera aplicación web disponible para todas las organizaciones que ayud
 * Despliegue oficiar y estrategia de mejora continua.
 
 ### Recursos necesarios
-**Recursos Humanos:**
+**Recursos humanos:**
 Los recursos humanos son aquellas personas claves cuyos conocimientos y habilidades aportan en gran medida al cumplimiento oportuno de las actividades propuestas, como planeación, desarrollo, validación y venta del producto. 
 * Desarrollador Full Stack 
 * Profesionales certificados en auditoría y consultoría para ISO 55001
 * Equipo de marketing y ventas
 
-**Recursos Tecnológicos:**
+**Recursos tecnológicos:**
 Los recursos tecnológicos hacen referencia a aquellos elementos de software o hardware que son necesarios para el desarrollo, mantenimiento y escalabilidad a corto y largo plazo del producto, donde se mencionan para el alcance actual los siguientes elementos:
 * Infraestructura en nube para servidores y almacenamiento
 * Bases de datos como PostgreSQL o MongoDB
 * Framework de desarrollo
 * Librerías de analítica
 
-**Recursos Financieros:**
+**Recursos financieros:**
 Los recursos financieros son aquellos que permiten hacer compra o pago por los productos o servicios adicionales que la empresa debe conseguir para la realización del proyecto en todo su ciclo de vida.
 * Costos de desarrollo y hosting
 * Soporte y mantenimiento
@@ -398,3 +398,111 @@ def test_change_language(mock_activate, client):
 ```
 
 # 4. Checklist calidad del software
+## Mensajes de fallo breves y significativos
+Las pruebas `@patch` asumen que los métodos siempre devolverán valores válidos. No hay un claro manejo de excepciones.
+
+##  Comentarios del código
+Hay comentarios en varias partes del código explicando claramente el funcionamiento.
+
+## Uso adecuado de indentación
+La indentación es correcta en todo el código. Se sigue la convención de 4 espacios por nivel de indentación en Python.
+
+## Nomenclatura y organización de archivos y carpetas
+Se cumple con lo estableciado en las [reglas de programación.](https://github.com/PabloMorenoEAFIT/AudiApp/blob/main/reglas%20de%20programacion.md)
+
+## Mapeo de historias de usuario y su código
+* Como auditor, quiero diseñar planes de audiotría para estructurar el proceso de evaluación.
+```python
+def audit_plan(request):
+    """Carga el plan de auditoría según el idioma del usuario.
+    Si es una solicitud POST, devuelve datos en formato JSON."""
+    content = send_content()
+
+    if request.method == "POST":
+        data = {"objetivos": request.POST.get("nombre")}
+        return JsonResponse(data)
+
+    return render(request, "auditPlan.html", {"content": content})
+```
+* Como auditor, quiero genera listas de verificación para evaluar el cumplimiento de la norma ISO55001.
+```python
+def verification_lists(request):
+    """Muestra listas de verificación y permite obtener información específica
+    según la selección del usuario. Retorna un JSON con preguntas asociadas
+    si la solicitud es POST."""
+    content = send_content()
+    clausulas = content.get("clausula", {})
+    subpreguntas = content.get("subpreguntas", {})
+
+    if request.method == "POST":
+        selected_key = request.POST.get("selected_key")
+        selected_value = clausulas.get(selected_key, "")
+        preguntas = subpreguntas.get(selected_key, {})
+
+        # Formatea las preguntas en una lista de diccionarios
+        preguntas_formateadas = [
+            {"indice": k, "pregunta": v} for k, v in preguntas.items()
+        ]
+
+        return JsonResponse(
+            {
+                "key": selected_key,
+                "value": selected_value,
+                "preguntas": preguntas_formateadas,
+            }
+        )
+
+    return render(
+        request, "lists.html", {"clausulas": clausulas, "subpreguntas": subpreguntas}
+    )
+```
+* Como auditor, quiero consolidar los datos de auditoría en informes estructuras para sus análisis y presentación.
+```python 
+def reports(request):
+    # Renderiza la página de reportes
+    return render(request, "reports.html")
+```
+
+## Datos de las prubas unitarias
+* `test_home_view(client)`: Se hace solicitud GET a la URL de `home`.
+* `test_register_view_get(client)`: Se hace solicitud GET a la URL de `register`.
+* `test_login_view_get(client)`: Se hace solicitud GET a la URL de `login`.
+* `test_reports_view(client)`: Se hace solicitud GET a la URL de `reports`.
+* `test_logout_view(client, django_user_model)`: Se crea usuario con los siguientes datos
+```
+username = "testuser"
+password = "StrongPass123!"
+```
+* `test_verification_lists_get(mock_send_content, client)`: Se mockea `send_content` para devolver
+```
+{
+  "clausula": {"clave1": "valor1", "clave2": "valor2"},
+  "subpreguntas": {"clave1": {"1": "pregunta1", "2": "pregunta2"}}
+}
+```
+* `test_verification_lists_post(mock_send_content, client)`: Se mockea `send_content`con los mismos datos anteriores.
+
+* `test_audit_plan_get(mock_send_content, client)`: Se mockea `send_content` para devolver
+```
+{
+  "key1": "value1",
+  "key2": "value2"
+}
+```
+* `test_audit_plan_post(mock_send_content, client)`: Se envía el siguiente dato
+```
+{
+"nombre": "Auditoría Interna"
+}
+```
+* `test_send_content`: Se simula la lectura de un JSON con
+```
+{
+"key": "value"
+}
+```
+* `test_change_language`: Se envía los siguiente datos
+```
+GET /change_language/fr
+Referer: /home/
+``` 
