@@ -145,26 +145,322 @@ https://github.com/user-attachments/assets/a49e6d72-d2ed-43fd-9df6-5cb0a9cb7b83
 Se han realizado pruebas unitarias sobre las distintas funcionalidades del sistema, enfocadas en validar la correcta implementación de las historias de usuario definidas. Las pruebas se llevaron a cabo con el framework pytest y Django Test Client, verificando el comportamiento esperado de cada vista, el manejo adecuado de excepciones y la correcta organización del código.
 
 ## Pruebas realizadas
-1. Prueba Home
-* Se validó que la página principal del sistema se renderiza correctamente y devuelve un código HTTP 200.
-* Se verificó que se carga la plantilla correcta (home.html).
+### RF4 
+El sistema contará con cinco ventanas principales: Lista de Verificación, Configuración, Informe, Plan de Auditoría y Panel de Administrador.
+#### Criterios de aceptación.
+- El usuario debe visualizar las cinco ventanas principales. 
+- Cada ventana debe abrirse correctamente desde la interfaz del sistema.
+- Las ventanas deben tener un nombre claro y corresponder a su funcionalidad.
+#### Caso de prueba
+1. Verificar el panel de navegación principal
+2. Hacer clic en cada una de las cinco ventanas principales.
+#### Resultado esperado
+Carga correcta de las cinco ventanas (Lista de Verificación, Configuración, Informe, Plan de Auditoría y Panel de Administrador).
 
-2. Pruebas de Registro y Autenticación.
-* Registro de usuario: Se comprobó que el formulario de registro se renderiza y maneja los datos correctamente.
-* Inicio de sesión: Se validó que el formulario de autenticación funciona adecuadamente.
-* Cierre de sesión: Se verificó que un usuario autenticado pueda cerrar sesión y que el sistema redirige correctamente.
+### RF5
+En la ventana Configuración, el sistema mostrará una tabla con las cláusulas y subsecciones de las normas mencionadas en RF1, incluyendo una casilla de selección para cada elemento.
+#### Criterios de aceptación
+- La tabla debe contener todas las cláusulas y subsecciones definidas en RF1.
+- Cada fila debe representar una cláusula o subsección de norma.
+- Cada elemento debe incluir una casilla de selección (checkbox).
+- Las casillas deben ser seleccionables y reflejar el estado (marcado/desmarcado) correctamente.
+- Al menos una casilla debe poder marcarse y mantenerse seleccionada.
+- La tabla debe cargarse automáticamente al acceder a la ventana Configuración, sin errores.
+#### Caso de prueba
+1. Ingresar a la ventana Configuración
+2. Verificar el contenido de la tabla
+3. Seleccionar varias casillas de verificación
+#### Resultado esperado
+Se visualiza una tabla con todas las cláusulas/subsecciones de las normas. Cada una tiene su casilla seleccionable. Las casillas pueden marcarse/desmarcarse sin error.
 
-3. Pruebas de Gestión de Auditorías.
-* Generación de listas de verificación: Se simuló la respuesta de la API encargada de proveer las listas de verificación según la norma ISO 55001 y se validó que los datos se presentan correctamente.
-* Planes de auditoría: Se probó la creación y consulta de planes de auditoría, asegurando que la información se almacene y se recupere adecuadamente.
-* Generación de informes estructurados: Se verificó que los datos de auditoría se consolidan en un formato adecuado para su análisis.
+### RF6
+En la ventana Configuración, se mostrará una tabla con las cláusulas y subsecciones previamente seleccionadas en la tabla mencionada en RF5 para ser enviadas a las ventanas Lista de Verificación.
+#### Criterios de aceptación
+- Solo deben mostrarse en la nueva tabla las cláusulas y subsecciones que el usuario haya seleccionado en RF5.
+- La tabla debe actualizarse dinámicamente cuando el usuario marque o desmarque elementos en la tabla de RF5.
+#### Caso de prueba
+1. Ir a la ventana Configuración
+2. Marcar cláusulas en la primera tabla (RF5)
+3. Verificar la tabla secundaria 
+4. Confirmar que solo aparecen los elementos seleccionados
+5. Presionar botón de envió
+#### Resultado esperado
+Se muestran únicamente las cláusulas seleccionadas. El botón de envío aparece habilitado. Al hacer clic, se transfieren correctamente a la ventana Lista de Verificación.
 
-4. Pruebas de Configuración y Seguridad.
-* Gestión de accesos: Se probó la capacidad de los administradores para gestionar accesos y asignar roles según los niveles de permisos requeridos.
-* Cambio de idioma: Se validó la funcionalidad de cambio de idioma, asegurando que se actualice la sesión del usuario y se persistan las preferencias.
+### RF7
+En la ventana Configuración, se incluirá espacios de texto para diligenciar la organización, dependencia, proceso y lugar.
+#### Criterios de aceptación
+- Visualización de campos
+- Validación de campos
+- Mensajes de error claros
+Caso de prueba
+1. Acceder a la ventana Configuración
+2. Visualizar los campos para diligenciar
+#### Error
+No se visualizan los campos en la ventana Configuración.
 
-5. Pruebas de Exportación y Descarga de datos.
-* Se simuló la generación y descarga de archivos JSON con información de auditoría, verificando la correcta estructura de los datos.
+### RF10
+En la ventana Lista de Verificación, el sistema mostrará las subsecciones seleccionadas en RF8 asociadas al proceso y lugar mencionado en RF9.
+#### Criterios de aceptación
+- Solo se muestran las subsecciones previamente seleccionadas en RF8.
+- Cada subsección debe estar correctamente asociada al proceso y lugar ingresado en RF9.
+- La información debe ser clara y legible en la ventana Lista de Verificación.
+#### Caso de prueba
+1. Ir a la ventana Lista de Verificación
+2. Seleccionar subsecciones en RF8
+3. Ingresar un proceso y lugar válidos en RF9
+#### Resultado esperado
+En la ventana Lista de Verificación se muestran únicamente las subsecciones cargadas.
+
+### RF11
+En la ventana Lista de Verificación, habrá un seleccionador de las cláusulas definidas en RF6.
+#### Criterios de aceptación
+- El selector de cláusulas debe estar visible en la parte superior o lateral de la ventana Lista de Verificación.
+- Las cláusulas que aparecen deben coincidir exactamente con las que fueron seleccionadas previamente en RF6.
+- Al seleccionar una cláusula, deben filtrarse correctamente las subsecciones asociadas.
+- Si no se seleccionaron cláusulas previamente, el selector debe estar vacío o inhabilitado con un mensaje indicativo.
+#### Caso de prueba
+1. Ir a la ventana Lista de Verificación
+2. Usar el selector de cláusulas
+#### Resultado esperado
+En la ventana Lista de Verificación se muestra un seleccionador de cláusulas.
+
+### RF12 
+En la ventana Lista de Verificación, el campo de texto "Subsección" mostrará el nombre de la subsección correspondiente a la norma seleccionada en RF11 y mencionada en RF1.
+#### Criterios de aceptación
+- El campo "Subsección" debe mostrarse de forma visible y legible en la ventana Lista de Verificación.
+- El nombre mostrado debe coincidir exactamente con el nombre asociado a la cláusula seleccionada y la norma correspondiente.
+- Si se cambia la cláusula seleccionada, el campo "Subsección" debe actualizarse automáticamente.
+#### Caso de prueba
+1. Acceder a Lista de Verificación
+2. Seleccionar una cláusula en el selector (RF11)
+3. Observar el campo "Subsección"
+#### Resultado esperado
+El campo "Subsección" se muestra automáticamente.
+
+### RF13
+En la ventana Lista de Verificación, el campo de texto "Pregunta" contendrá la pregunta principal relacionada con la cláusula y subsección seleccionadas en RF11.
+#### Criterios de aceptación
+- El campo "Pregunta" debe mostrarse en la ventana Lista de Verificación y estar asociado con la cláusula y subsección seleccionadas.
+- La pregunta mostrada debe coincidir exactamente con la registrada en el sistema para la combinación específica de cláusula y subsección.
+- Al cambiar la cláusula o subsección seleccionada, el contenido del campo "Pregunta" debe actualizarse automáticamente.
+#### Caso de prueba
+1. Seleccionar cláusula en Lista de Verificación
+2. Verificar que el campo "Pregunta" se actualice correctamente según la cláusula y subsección seleccionadas
+#### Resultado esperado
+El campo "Pregunta" muestra la pregunta seleccionada.
+
+### RF14
+En la ventana Lista de Verificación, el campo de texto "Subpregunta/s" contendrá las subpreguntas asociadas a la sección y subsección especificadas en RF1.
+#### Criterios de aceptación
+- El campo "Subpregunta/s" debe estar visible en la ventana Lista de Verificación.
+- Las subpreguntas deben estar correctamente asociadas a la sección y subsección seleccionadas.
+#### Caso de prueba
+1. Acceder a Lista de Verificación
+2. Seleccionar una cláusula
+3. Verificar que se muestre la subsección (RF12)
+4. Observar el campo "Subpregunta/s"
+#### Resultado esperado
+El campo "Subpregunta/s" muestra ambas subpreguntas correctamente separadas y asociadas a la subsección seleccionada.
+
+### RF15 
+En la ventana Lista de verificación, el sistema permite seleccionar las subsecciones referidas en RF12 y las subpreguntas referidas en RF14.
+#### Criterios de aceptación
+- El sistema debe permitir seleccionar una o varias subsecciones que han sido previamente mostradas (RF12).
+- El sistema debe permitir seleccionar una o varias subpreguntas mostradas (RF14).
+#### Caso de prueba
+1. Acceder a la ventana Lista de Verificación
+2. Visualizar subsección mostrada (RF12)
+3. Visualizar subpreguntas (RF14)
+4. Seleccionar una o varias subsecciones
+5. Seleccionar una o varias subpreguntas
+#### Resultado esperado
+El sistema permite al usuario seleccionar las subsecciones y subpreguntas correspondientes sin errores.
+
+### RF16
+En la ventana Lista de Verificación, habrá una tabla que contenga la información seleccionada en RF15.
+#### Criterios de aceptación
+- La tabla debe estar visible en la ventana Lista de Verificación.
+#### Caso de prueba
+1. Acceder a Lista de Verificación
+2. Seleccionar subsecciones y subpreguntas (RF15)
+3. Verificar que la tabla se actualice con la información seleccionada
+#### Resultado esperado
+- La tabla en Lista de Verificación muestra las subsecciones y subpreguntas seleccionadas de manera clara y estructurada.
+
+### RF17
+En la ventana Lista de Verificación, habrá espacios de texto para asignar evidencias y hallazgos relativos a la fila seleccionada en la tabla descrita en RF16.
+#### Criterios de aceptación
+- El sistema debe habilitar los campos de texto solo cuando una fila esté seleccionada.
+- Los campos deben estar claramente identificados como: Evidencia y Hallazgo.
+- Debe ser posible ingresar texto libre en ambos campos.
+- La información ingresada debe quedar asociada únicamente a la fila seleccionada.
+#### Caso de prueba
+1. Acceder a la ventana Lista de Verificación
+2. Seleccionar una fila de la tabla
+3. Verificar que se habiliten los campos de texto de evidencia y hallazgos
+4. Ingresar texto en ambos campos
+#### Resultado esperado
+- Los campos de texto se habilitan tras seleccionar una fila y permiten registrar correctamente los datos.
+
+### RF18
+En la ventana Lista de Verificación, el sistema tendrá un espacio para la calificación de evidencias diligenciadas en RF17 y enviadas a la tabla descrita en RF16.
+#### Criterios de aceptación
+- El campo de calificación solo debe estar habilitado si existe una evidencia asociada a la fila seleccionada.
+- La calificación debe estar claramente vinculada a la fila de la tabla correspondiente.
+#### Caso de prueba
+1. Acceder a Lista de Verificación
+2. Seleccionar una fila que contenga evidencia
+3. Verificar que el campo de calificación esté habilitado
+4. Ingresar la calificación
+#### Resultado esperado
+La calificación se registra correctamente.
+
+### RF19
+En la ventana Lista de Verificación, el sistema debe permitir la creación y elimininación de múltiples filas de la tabla referenciada en RF16.
+#### Criterios de aceptación
+- Debe existir un botón visible y funcional para “Agregar fila” y otro para “Eliminar fila”.
+- El sistema debe permitir la creación de múltiples filas nuevas dinámicamente.
+- Cada nueva fila debe poder contener sus propios datos sin afectar las otras.
+- El sistema debe permitir eliminar cualquier fila, y las restantes deben mantener su contenido y orden.
+- Al eliminar una fila, no deben perderse los datos de otras filas ni generarse errores de interfaz.
+#### Caso de prueba
+1. Acceder a la ventana Lista de Verificación
+2. Hacer clic en “Agregar fila” tres veces
+3. Ingresar datos de prueba en cada nueva fila
+4. Hacer clic en “Eliminar fila” sobre la segunda fila
+5. Verificar que las otras filas se mantengan correctamente
+#### Resultado esperado
+El sistema permite añadir filas con éxito, eliminar cualquiera sin afectar las demás, y los datos se mantienen correctamente.
+
+### RF22 
+En la ventana Informe, se procesará la información de los archivos cargados referenciados en RF21 y se dispondrá en 6 tablas diferentes: Fortalezas, Conformidades, Recomendaciones, Riesgos, No conformidades e Informe.
+#### Criterios de aceptación
+- El sistema debe mostrar seis tablas claramente diferenciadas con títulos visibles en la ventana Informe.
+- Cada tabla debe contener únicamente la información que le corresponde, clasificada según la fuente de los archivos.
+- El procesamiento debe realizarse de forma automática al cargar los archivos referenciados en RF21
+#### Caso de prueba
+1. Acceder a la ventana Informe
+2. Confirmar que los archivos cargados han sido leídos correctamente
+3. Verificar la existencia de seis tablas: Fortalezas, Conformidades, Recomendaciones, Riesgos, No conformidades e Informe
+#### Resultado esperado
+En la venta informe se visualizan las seis tablas.
+
+### RF23
+La ventana Informe incluirá información descrita en la ventana Configuración referenciando información de RF7.
+#### Criterios de aceptación
+- Si alguno de los campos de RF7 no ha sido diligenciado correctamente, la ventana Informe debe notificar al usuario con un mensaje claro del error.
+- La información de configuración (organización, dependencia, proceso, lugar) debe estar visible y completa en la ventana Informe si fue correctamente ingresada.
+#### Caso de prueba
+1. Acceder a la ventana Configuración
+2. Llenar los campos de: organización, dependencia, proceso o lugar
+3. Ir a la ventana Informe
+4. Observar el comportamiento la información que se diligencio
+#### Error
+No se visualizan los campos en la ventana Informe.
+
+### RF26
+En la ventana Informe, se podrá ingresar información sobre Pertinencia, Adecuación y Eficacia.
+#### Criterios de aceptación
+- El sistema debe mostrar claramente los campos Pertinencia, Adecuación y Eficacia dentro de la ventana Informe.
+- El usuario debe poder ingresar texto sin restricciones indebidas en cada campo.
+- La información ingresada debe poder guardarse sin errores y quedar disponible para su revisión posterior.
+#### Caso de prueba
+1. Acceder a la ventana Informe
+2. Ubicar los campos: Pertinencia, Adecuación y Eficacia
+3. Ingresar texto válido en cada campo
+#### Resultado esperado
+El sistema deja ingresar la información correctamente en cada campo.
+
+### RF29
+En la ventana Plan de Auditoría se tendrán ventanas para diligenciar información de: Alcance-Criterio-Objetivos, Incertidumbre, Recursos, Implementación y Plan de Auditoría.
+#### Criterios de aceptación
+- El sistema debe mostrar claramente las secciones
+- Cada sección debe permitir la entrada de texto o selección de datos según corresponda.
+- El sistema debe validar que los campos obligatorios no estén vacíos antes de permitir guardar.
+#### Caso de prueba
+1. Ingresar a la ventana Plan de Auditoría
+2. Diligenciar los campos de cada sección
+3. Guardar la información
+#### Resultado esperado
+La información ingresada en cada sección se guarda correctamente.
+
+### RF30
+En la ventana Alcance-Criterio-Objetivos del Plan de Auditoría se tendrán 4 tablas: Objetivos, Alcance, Criterios y Revisión.
+#### Criterios de aceptación
+- La ventana Alcance, Criterio, Objetivos, Revisión debe mostrar exactamente cuatro campos con los nombres establecidos.
+- Al guardar, el sistema debe validar que los campos obligatorios estén diligenciados.
+#### Caso de prueba
+1. Ingresar a la ventana Plan de Auditoría.
+2. Acceder a la pestaña Alcance, Criterio, Objetivos, Revisión.
+3. Verificar que se muestran los cuatro campos.
+4. Diligenciar los cuatro campos.
+#### Resultado esperado
+El sistema muestra los cuatro campos correctamente y permite ingresar información en cada una.
+
+### RF31
+En la ventana Incertidumbre del Plan de Auditoría se tendrán 3 tablas: Riesgos, Metodología y Oportunidades.
+#### Criterios de aceptación
+- La ventana Riegos, Metodología, Oportunidad debe mostrar exactamente tres campos con los nombres establecidos.
+- Al guardar, el sistema debe validar que los campos obligatorios estén diligenciados.
+#### Caso de prueba
+1. Ingresar a la ventana Plan de Auditoría.
+2. Acceder a la pestaña Riegos, Metodología, Oportunidad.
+3. Verificar que se muestran los tres campos.
+4. Diligenciar los tres campos.
+#### Resultado esperado
+El sistema muestra los tres campos correctamente y permite ingresar información en cada una.
+
+### RF32
+En la ventana Recursos del Plan de Auditoría se tendrán 2 tablas: Equipo Auditor y Recursos, y un espacio de texto para Observaciones generales.
+#### Criterios de aceptación
+- La ventana Equipo Auditor y Recursos, Observaciones Generales debe mostrar exactamente tres campos con los nombres establecidos.
+- Al guardar, el sistema debe validar que los campos obligatorios estén diligenciados.
+#### Caso de prueba
+1. Ingresar a la ventana Plan de Auditoría.
+2. Acceder a la pestaña Equipo Auditor y Recursos, Observaciones Generales 
+3. Verificar que se muestran los tres campos.
+4. Diligenciar los tres campos.
+#### Resultado esperado
+El sistema muestra los tres campos correctamente y permite ingresar información en cada una.
+
+### RF33
+En la ventana Implementación del Plan de Auditoría se tendrá 1 tabla para Etapas de Auditoría.
+#### Criterios de aceptación
+- La ventana Equipo Auditor y Recursos, Observaciones Generales debe mostrar exactamente el campo con lo nombre establecido.
+- Al guardar, el sistema debe validar que el campo obligatorio este diligenciado.
+#### Caso de prueba
+1. Ingresar a la ventana Plan de Auditoría.
+2. Acceder a la pestaña Etapas de Auditoría
+3. Verificar que se muestran el campo.
+4. Diligenciar el campo.
+####Resultado esperado
+El sistema muestra el campo correctamente y permite ingresar información en cada una.
+
+### RF36
+Todas las ventanas de Plan de Auditoría junto con sus tablas deben permitir adicionar o eliminar filas determinadas.
+#### Criterios de aceptación
+- Todas las tablas de las ventanas del Plan de Auditoría deben permitir: adicionar nuevas filas con campos editables, eliminar filas existentes de forma individual.
+#### Caso de prueba
+1. Acceder a la ventana Plan de Auditoría
+2. Visualizar las tablas para cada campo y opciones de adicionar o eliminar filas
+#### Error
+Los campos son de texto y no tablas. Además, no hay opciones de adicionar o eliminar filas.
+
+### RF37
+El sistema deberá permitir la creación de usuarios mediante un formulario que contenga los campos: nombre, correo electrónico, contraseña, organización y rol.
+#### Criterios de aceptación
+- El formulario debe incluir todos los campos: nombre, correo electrónico, contraseña, organización y rol.
+- El sistema debe validar los campos
+- El sistema debe guardar los datos en la base de datos
+#### Caso de prueba
+1. Acceder a la ventana de Registro
+2. Visualizar el formulario con los campos
+3. Diligenciar los campos
+4. Presionar botón de registro
+#### Error
+No se visualiza los campos de organización y rol en el formulario. Sin embargo, el registro de usuarios funciona.
+
 
 ## Conclusiones y recomendaciones
 Las pruebas unitarias han validado satisfactoriamente la funcionalidad del sistema, asegurando su alineación con los requerimientos de negocio y las historias de usuario. No obstante, se recomienda:
