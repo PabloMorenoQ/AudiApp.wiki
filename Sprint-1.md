@@ -434,7 +434,7 @@ En la ventana Implementación del Plan de Auditoría se tendrá 1 tabla para Eta
 2. Acceder a la pestaña Etapas de Auditoría
 3. Verificar que se muestran el campo.
 4. Diligenciar el campo.
-####Resultado esperado
+#### Resultado esperado
 El sistema muestra el campo correctamente y permite ingresar información en cada una.
 
 ### RF36
