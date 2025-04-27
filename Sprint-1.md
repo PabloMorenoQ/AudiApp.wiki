@@ -193,7 +193,7 @@ En la ventana Configuración, se incluirá espacios de texto para diligenciar la
 - Visualización de campos
 - Validación de campos
 - Mensajes de error claros
-Caso de prueba
+#### Caso de prueba
 1. Acceder a la ventana Configuración
 2. Visualizar los campos para diligenciar
 #### Error
