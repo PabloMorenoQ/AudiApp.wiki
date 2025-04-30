@@ -1,3 +1,236 @@
+# Actualización entregas pasadas
+Se actualizaron los siguientes elementos relacionados a sprints anteriores:
+- Casos de prueba funcionales
+- Backlog actualizado (ahora si se ven los ajustes actualizados para cualquier usuario)
+- Checklist calidad del software
+# Segunda versión del plan de negocios
+
+Se determina según observaciones que el plan de negocios inicial cumple con los estándares esperados, por lo que los cambios no son aplicados para los siguientes elementos: Resumen ejecutivo, descripción del negocio, análisis de mercado, producto o servicio, implementación y riesgos y contingencias.
+Por consiguiente, los apartados adicionales que si representan valor para la entrega del sprint 2 son los siguientes: Estrategia de marketing y ventas y finanzas.
+
+## Resumen Ejecutivo
+
+AudiApp es una aplicación web de automatización de procesos de redacción para planes de auditoría, programas de auditoría, listas de verificación e informes de auditoría para la norma ISO 55001, que busca reducir el tiempo de estos procesos en más de un 90%. Permite que diferentes organizaciones presten sus servicios de manera más eficiente y eficaz gracias a la estandarización de resultados y mejora en la gestión de información.
+
+## Descripción del Negocio
+
+AudiApp ofrece un SaaS de automatización para auditorías ISO 55001, con:
+
+- Diferenciación de usuarios según perfil.
+- Estructuración y estandarización de procesos y formatos.
+- Visualización de resultados de auditoría.
+- Digitación automatizada en todas las fases.
+- Almacenamiento histórico en la nube.
+
+## Fundadores/Equipo de Gestión
+
+- **Pablo Moreno** (Scrum Master/Tester)
+- **Juan Sebastián Camacho** (Arquitecto)
+- **Miguel Ángel Martínez** (Desarrollador)
+- **Simón Botero** (Desarrollador)
+
+## Productos/Servicios
+
+1. Sistema de roles y permisos.
+2. Estructuración y estandarización de datos.
+3. Dashboards de resultados.
+4. Automatización de digitación.
+5. Exportación e integración con Excel.
+
+## Mercado Objetivo
+
+Organizaciones que realizan auditorías y consultorías ISO 55001 (empresas medianas y grandes, firmas de consultoría, sectores regulados) en Bogotá y Medellín.
+
+## Competencia
+
+- IBM (RPA y BPM integrados).
+- SAP y Oracle (módulos ERP con auditoría).
+
+## Objetivos a Corto y Largo Plazo
+
+- **Corto plazo:** Migrar a un framework web escalable e integrar procesos reales.
+- **Largo plazo:** Mejorar disponibilidad, añadir normas internacionales e incursionar en nuevos mercados.
+
+## Historia y Antecedentes
+
+Con la digitalización y la 4ª revolución industrial, muchas auditorías siguen en Excel. Existen soluciones internas, pero no hay un SaaS estandarizado para el mercado.
+
+## Misión y Visión
+
+TRAINING CORPORATION S.A.S. busca, para 2030, alcanzar meta en ventas y consolidarse nacional e internacionalmente, mejorando la calidad de vida de sus grupos de interés.
+
+## Valores
+
+- **Respeto**: Conservación de la armonía.
+- **Responsabilidad**: Cumplimiento de compromisos.
+- **Unidad**: Trabajo colaborativo.
+- **Honestidad**: Coherencia en pensamiento y acción.
+
+## Análisis del Mercado
+
+### Investigación de Mercado
+
+- Crecimiento del mercado de software de auditoría.
+- Transformación digital impulsa adopción de soluciones.
+- Oportunidad de automatización para reducir errores y tiempos.
+
+### Segmentación del Mercado
+
+| Criterio           | Segmentos                                                  |
+|--------------------|------------------------------------------------------------|
+| **Implementación** | Cloud / On-Premise / Híbrido                               |
+| **Tamaño Empresa** | Medianas y pequeñas                                        |
+
+### Clientes Objetivo
+
+- Firmas de auditoría y consultoría.
+- Empresas medianas y grandes.
+- Sectores regulados.
+
+## Análisis de Competencia
+
+| Competidor | Fortalezas                                              | Debilidades                  |
+|------------|---------------------------------------------------------|------------------------------|
+| IBM        | RPA/BPM maduros, integración alta                        | Costos elevados              |
+| SAP/Oracle | ERP completo, módulos especializados                     | Adaptación limitada, costoso |
+
+## Producto o Servicio
+
+### Descripción del Producto/Servicio
+
+AudiApp consta de 4 módulos principales, diferenciación de roles y exportación a Excel, permitiendo análisis centralizado de resultados.
+
+### Propuesta de Valor
+
+Primera web SaaS que automatiza redacción de auditorías ISO 55001 en tiempo real, con acceso permanente.
+
+### Ciclo de Vida del Producto
+
+1. **Introducción**: Lanzamiento y soporte inicial.
+2. **Crecimiento**: Optimización UI/UX y expansión.
+3. **Madurez**: Consolidación y nuevas integraciones (IA).
+4. **Renovación**: Actualizaciones y relanzamientos.
+
+## Implementación
+
+### Cronograma
+
+| Fase               | Duración      | Actividades                                      |
+|--------------------|---------------|--------------------------------------------------|
+| Planificación      | 3 semanas     | Análisis de requisitos, definición de alcance.   |
+| Desarrollo MVP     | 5 semanas     | Construcción de la versión inicial.             |
+| Pruebas y Ajustes  | 8 semanas     | Evaluación y ajustes según feedback.            |
+| Lanzamiento        | 3 semanas     | Despliegue inicial y mejora continua.           |
+| Escalabilidad      | Continuo      | Optimización y nuevas funcionalidades.          |
+
+### Hitos Clave
+
+- Finalización requisitos.
+- Prototipo funcional.
+- Producto final.
+- Beta con cliente.
+- Despliegue oficial.
+
+### Recursos Necesarios
+
+- **Humanos:** Desarrollador, consultor ISO, marketing/ventas.
+- **Tecnológicos:** Cloud servers, PostgreSQL/MongoDB, librerías de analítica.
+- **Financieros:** Desarrollo, hosting, soporte.
+
+## Riesgos y Contingencias
+
+| Riesgo                         | Impacto | Plan de Acción                                                                           |
+|--------------------------------|---------|-----------------------------------------------------------------------------------------|
+| Demora en el desarrollo        | Alto    | Revisiones periódicas, redistribución de tareas.                                        |
+| Problemas de seguridad         | Alto    | Pruebas con terceros, planes de acción para vulnerabilidades.                           |
+| Baja adopción del mercado      | Medio   | Expansión de servicios según necesidades, perfiles de personalización.                  |
+| Problemas de escalabilidad     | Medio   | Cloud on-demand.                                                                         |
+| Dependencia DB                 | Bajo    | Réplicas y backups regulares.                                                           |
+| Incompatibilidad de software   | Bajo    | Librerías open source y alternativas manuales.                                          |
+
+## Prueba de Usabilidad
+
+*Pendiente de definición de casos y resultados.*
+
+## Diseño
+
+*Pendiente de entregable de UI/UX.*
+
+## Viabilidad Técnica
+
+*Analizada en etapa de inception; se recomienda tecnología cloud y microservicios.*
+
+## Casos de Pruebas Funcionales
+
+*Ver sección específica de casos de prueba.*
+
+## Estrategia de Marketing y Ventas
+
+La estrategia combina marketing digital B2B y ventas directas:
+
+- **Email marketing:** Campañas segmentadas, ROI ~36× inversión.
+- **Visitas comerciales:** Demostraciones presenciales en Bogotá y Medellín.
+- **LinkedIn/eventos:** Networking y ferias de gestión de activos.
+- **Alianzas:** Consultoras ISO, cámaras de comercio, Ruta N.
+
+## Finanzas
+
+### Presupuesto pre-operación
+
+| Rubro                                      | Valor (COP)   | Descripción                                                            |
+|--------------------------------------------|--------------:|------------------------------------------------------------------------|
+| Constitución y trámites legales            |    1.000.000  | Inscripción y asesoría básica.                                          |
+| Diseño de marca y sitio web                |    2.000.000  | Branding e integración UI/UX.                                           |
+| Dominio y hosting inicial                  |      500.000  | Dominio y hosting básico.                                               |
+| Equipos y software de desarrollo           |    2.000.000  | Portátiles, licencias IDE.                                              |
+| Material gráfico y publicitario            |    1.000.000  | Brochures, tarjetas.                                                     |
+| Reserva imprevistos                        |    2.000.000  | Fondos para contingencias.                                              |
+| **Total pre-operación**                    | **9.000.000** |                                                                        |
+
+### Presupuesto de la operación
+
+| Concepto                     | Cantidad | Valor unitario (COP) | Total mensual (COP)   |
+|------------------------------|---------:|---------------------:|----------------------:|
+| Salario Desarrollador        |        1 |           4.500.000  |             4.500.000 |
+| Salario Soporte Técnico      |        1 |           3.000.000  |             3.000.000 |
+| Salario Ventas               |        1 |           3.000.000  |             3.000.000 |
+| Oficina (coworking)          |        1 |             800.000  |               800.000 |
+| Servicios públicos           |        1 |             300.000  |               300.000 |
+| Hosting & Cloud              |        1 |             500.000  |               500.000 |
+| Marketing/CRM                |        1 |             500.000  |               500.000 |
+| Movilidad y viáticos         |        1 |             500.000  |               500.000 |
+| Otros e imprevistos          |        1 |             500.000  |               500.000 |
+| **Total mensual**            |          |                      | **13.600.000**        |
+
+### Primer año de operación
+
+- **Costo pre-operación:** 9.000.000 COP
+- **Costos operativos anuales:** 12 × 13.600.000 = 163.200.000 COP
+- **Total Año 1:** 172.200.000 COP
+
+### Proyección primer año de operación
+
+| Escenario | Clientes Año 1 | Ingresos Anuales (COP) |
+|----------:|---------------:|-----------------------:|
+| Bajo      |              5 |               14.000.000|
+| Medio     |             15 |               47.000.000|
+| Alto      |             30 |              113.000.000|
+
+### Balance y punto de equilibrio
+
+- **Ingresos vs Gastos (escenario medio):**
+  - Ingresos: 47 M COP
+  - Gastos: 172,2 M COP
+  - Pérdida neta: –125,2 M COP
+
+- **Punto de Equilibrio:**
+
+  \[\text{PE} = \frac{Costos\,mensuales}{Ingreso\,por\,cliente} = \frac{13.600.000}{590.000} \approx 23 \text{clientes}\]
+
+Se estima alcanzar equilibrio con 23–25 clientes activos, previsiblemente hacia el último trimestre o segundo año.
+
+
+
 # Casos de pruebas funcionales
 
 ## Resumen
