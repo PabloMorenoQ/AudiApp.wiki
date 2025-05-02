@@ -155,7 +155,173 @@ Primera web SaaS que automatiza redacción de auditorías ISO 55001 en tiempo r
 
 ## Prueba de Usabilidad
 
-*Pendiente de definición de casos y resultados.*
+### Nombre del proyecto
+
+AudiApp
+
+### Objetivo principal
+
+Evaluar la usabilidad de AudiApp como herramienta para la gestión integral de auditorías, verificando que los usuarios puedan completar tareas críticas de forma eficaz, eficiente y satisfactoria.
+
+### Metodología
+
+Se desarrollarán sesiones con cuatro usuarios representativos del público objetivo (auditor, auditor líder, auditor administrador de empresa y auditor administrador general). Se registrará el tiempo de ejecución, la navegación y se utilizarán herramientas que nos permitan cuantificar los resultados como encuestas SUS (System Usability Scale).
+
+### Logística de la prueba
+
+La logística de la prueba está en proceso de definición en conjunto con Training Corporation.
+
+### Participantes
+
+4 usuarios del público objetivo
+2 Moderadores 
+
+### Equipos
+
+En proceso de definición
+
+### Muestra
+
+1 Auditor líder
+
+1 Auditor líder
+
+1 Auditor con rol de administrador de empresa
+
+1 Auditor con rol de administrador general
+
+### Prueba 1: Registrar e inscribir una nueva empresa en AudiApp
+
+- **Hipótesis:**
+
+  Si el formulario de registro tiene un diseño limpio, validación clara y 
+  flujo guiado, los usuarios podrán registrar una empresa en menos de 2 
+  minutos sin cometer errores.
+
+- **Preguntas previas:**
+
+  ¿Cómo cree que se realiza normalmente la inscripción de una empresa en una 
+  plataforma de auditoría? 
+
+  ¿Qué datos considera esenciales para inscribir una empresa correctamente?
+
+- **Tarea:**
+
+  Registre la empresa “Seguridad Global S.A.S.” con NIT 900123456, ubicada en 
+  Medellín, y asigne el correo corporativo contacto@seguridadglobal.com como 
+  contacto principal.
+
+- **Preguntas posteriores:**
+  
+  ¿Le resultó claro el flujo de inscripción? 
+  
+  ¿Tuvo dificultades con los campos o validaciones?
+
+- **Criterios de evaluación:**
+
+  3 de 4 usuarios completan la tarea sin errores.
+  
+  3 de 4 la finalizan en menos de 2 minutos.
+
+### Prueba 2: Monitorear y utilizar el CRUD de usuarios de una empresa específica
+
+- **Hipótesis:**
+
+  Si el CRUD de usuarios tiene botones visibles y una navegación coherente, 
+  los usuarios podrán agregar, editar y eliminar perfiles sin confusión en 
+  menos de 90 segundos.
+
+- **Preguntas previas:**
+
+  ¿Está familiarizado con herramientas para administrar usuarios en 
+  plataformas digitales?
+
+  ¿Qué esperaría encontrar al gestionar usuarios en una empresa en línea?
+
+- **Tarea:**
+
+  Ingrese al panel de administración de “Seguridad Global S.A.S.”, agregue un 
+  nuevo auditor llamado “Carlos Pérez”, edite su correo a carlosp@sglobal.com 
+  y luego elimínelo.
+
+- **Preguntas posteriores:**
+
+  ¿Le parecieron claras las opciones del CRUD?
+
+  ¿Sintió que tenía el control de las operaciones?
+
+- **Criterios de evaluación:**
+
+  3 de 4 usuarios realizan correctamente las tres operaciones.
+
+  3 de 4 las completan en menos de 90 segundos.
+
+### Prueba 3: Crear y configurar un nuevo plan de auditoría
+
+- **Hipótesis:**
+
+  Si el proceso de creación de planes está guiado con campos bien etiquetados, 
+  los usuarios podrán configurarlo en menos de 2 minutos sin omitir 
+  información clave.
+
+- **Preguntas previas:**
+
+  ¿Qué secciones considera imprescindibles en un plan de auditoría?
+
+  ¿Cómo definiría un plan bien estructurado?
+
+- **Tarea:**
+
+  Cree un plan de auditoría para “Seguridad Global S.A.S.” definiendo 
+  claramente el alcance, incertidumbre, recursos, implementación, proceso, 
+  departamento, lugat, método, cláusula, fecha, hora, responsable, auditor y 
+  observaciones. 
+
+- **Preguntas posteriores:**
+
+  ¿Le resultó claro el flujo de creación?
+
+  ¿Faltó alguna ayuda visual o indicación?
+
+- **Criterios de evaluación:**
+
+  2 de 4 usuarios completan la tarea sin errores.
+
+  2 de 4 usuarios completan la tarea en menos de 8 minutos.
+
+### Prueba 4: Completar y descargar en formato Excel el informe del plan de auditoría
+
+- **Hipótesis:**
+
+  Si la generación de informes es intuitiva y el botón de exportación está 
+  visible, los usuarios podrán obtener un archivo Excel en menos de 60 
+  segundos sin errores.
+
+- **Preguntas previas:**
+
+  ¿Qué es fundamental a la hora de realizar un informe de auditoría?
+
+  ¿Qué valor le da a la exportación en Excel de resultados?
+
+- **Tarea:**
+
+  Genere el informe del plan de auditoría de “Seguridad Global S.A.S.”, 
+  descárguelo como Excel y abra el archivo para verificar que el contenido sea 
+  congruente con lo realizado en AudiApp.
+
+- **Preguntas posteriores:**
+
+  ¿Le resultó claro el flujo de creación del informe?
+  
+  ¿El formato del documento descargado cumple con las expectativas de un 
+  correcto informe de un plan de auditoría?
+
+- **Criterios de evaluación:**
+
+  3 de 4 usuarios logran descargar correctamente el archivo.
+
+  3 de 4 usuarios logran crear el informe sin errores en menos de 20 minutos.
+ 
 
 ## Diseño
 
