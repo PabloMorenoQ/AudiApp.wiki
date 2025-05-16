@@ -145,8 +145,7 @@ https://github.com/user-attachments/assets/a49e6d72-d2ed-43fd-9df6-5cb0a9cb7b83
 Se han realizado pruebas unitarias sobre las distintas funcionalidades del sistema, enfocadas en validar la correcta implementación de las historias de usuario definidas. Las pruebas se llevaron a cabo con el framework pytest y Django Test Client, verificando el comportamiento esperado de cada vista, el manejo adecuado de excepciones y la correcta organización del código.
 
 ## Pruebas realizadas
-Ver items etiquetados con "CP" en el [Backlog](https://github.com/users/PabloMorenoEAFIT/projects/5/views/1).
-
+Ver ítems etiquetados con "CP" en el [Backlog](https://github.com/users/PabloMorenoEAFIT/projects/5/views/1).
 
 ## Conclusiones y recomendaciones
 Las pruebas unitarias han validado satisfactoriamente la funcionalidad del sistema, asegurando su alineación con los requerimientos de negocio y las historias de usuario. No obstante, se recomienda:
